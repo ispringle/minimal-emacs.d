@@ -18,4 +18,8 @@
   (push "/post-early-init.el" compile-angel-excluded-files)
   (compile-angel-on-load-mode 1))
 
+(use-package benchmark-init
+  :ensure t
+  :defer t)
+
 ;;; compile.el ends here

@@ -1,42 +1,32 @@
 ;;; terminal.el --- Terminal emulator configuration -*- lexical-binding: t; -*-
 ;;; Commentary:
-;; Terminal emulator using eat.
+;; Terminal emulator using ghostel (powered by libghostty-vt).
 
 ;;; Code:
 
-(use-package eat
-  :ensure (:type git
-                 :host codeberg
-                 :repo "akib/emacs-eat"
-                 :files ("*.el" ("term" "term/*.el") "*.texi"
-                         "*.ti" ("terminfo/e" "terminfo/e/*")
-                         ("terminfo/65" "terminfo/65/*")
-                         ("integration" "integration/*")
-                         (:exclude ".dir-locals.el" "*-tests.el")))
-  :commands (eat eat-other-window eat-eshell-mode)
-  :custom
-  (eat-kill-buffer-on-exit t)
+(use-package ghostel
+  :ensure (:host github :repo "dakra/ghostel")
+  :commands (ghostel ghostel-popup ghostel-here)
   :preface
-  (defun eat-popup ()
-    "Open eat in a popup at the bottom."
+  (defun ghostel-popup ()
+    "Open ghostel in a popup at the bottom."
     (interactive)
-    (let ((eat-buffer (get-buffer "*eat*")))
-      (if (and eat-buffer (get-buffer-window eat-buffer))
-          (delete-window (get-buffer-window eat-buffer))
-        (eat))))
-  (defun eat-here ()
-    "Open eat in the current window."
+    (let ((ghostel-buffer (get-buffer "*ghostel*")))
+      (if (and ghostel-buffer (get-buffer-window ghostel-buffer))
+          (delete-window (get-buffer-window ghostel-buffer))
+        (ghostel))))
+  (defun ghostel-here ()
+    "Open ghostel in the current window."
     (interactive)
     (let ((display-buffer-alist nil))
-      (eat)))
+      (ghostel)))
   :general
   (:prefix "C-c t"
-           "T" #'eat-here
-           "t" #'eat-popup)
+           "T" #'ghostel-here
+           "t" #'ghostel-popup)
   :config
-  (eat-compile-terminfo)
   (add-to-list 'display-buffer-alist
-               '("\\*eat\\*"
+               '("\\*ghostel.*\\*"
                  (display-buffer-reuse-window
                   display-buffer-in-side-window)
                  (side . bottom)

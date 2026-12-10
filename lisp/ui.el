@@ -11,10 +11,19 @@
                     :height 120)  ; 12pt
 
 ;; Theme configuration
-(defvar default-theme-light 'modus-operandi
+(add-to-list 'custom-theme-load-path
+             (expand-file-name "themes" minimal-emacs-user-directory))
+
+(use-package everforest
+  :ensure (everforest :host github
+                      :repo "theorytoe/everforest-emacs"
+                      :files (:defaults "*.el"))
+  :defer t)
+
+(defvar default-theme-light 'willy-light
   "Default light theme.")
 
-(defvar default-theme-dark 'modus-vivendi
+(defvar default-theme-dark 'willy-dark
   "Default dark theme.")
 
 (defun apply-theme (theme-name)

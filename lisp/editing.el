@@ -53,36 +53,6 @@
   (treesit-auto-add-to-auto-mode-alist 'all)
   (global-treesit-auto-mode))
 
-(use-package combobulate
-  :ensure (:host github :repo "mickeynp/combobulate")
-  :hook ((python-ts-mode . combobulate-mode)
-         (js-ts-mode . combobulate-mode)
-         (typescript-ts-mode . combobulate-mode)
-         (tsx-ts-mode . combobulate-mode)
-         (css-ts-mode . combobulate-mode)
-         (yaml-ts-mode . combobulate-mode)
-         (json-ts-mode . combobulate-mode))
-  :init
-  (setq combobulate-key-prefix "C-c o"))
-
-(use-package buffer-terminator
-  :ensure t
-  :diminish
-  :custom
-  (buffer-terminator-verbose nil)
-  (buffer-terminator-inactivity-timeout (* 30 60))
-  (buffer-terminator-interval (* 10 60))
-  :config
-  (buffer-terminator-mode 1))
-
-(use-package inhibit-mouse
-  :ensure t
-  :diminish
-  :config
-  (if (daemonp)
-      (add-hook 'server-after-make-frame-hook #'inhibit-mouse-mode)
-    (inhibit-mouse-mode 1)))
-
 (use-package avy
   :ensure t
   :commands (avy-goto-char avy-goto-char-2 avy-next)

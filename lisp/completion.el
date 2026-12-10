@@ -30,11 +30,13 @@
 
 (use-package vertico
   :ensure t
+  :demand t
   :config
   (vertico-mode))
 
 (use-package orderless
   :ensure t
+  :demand t
   :custom
   (completion-styles '(orderless basic))
   (completion-category-defaults nil)
@@ -44,12 +46,6 @@
   :ensure t
   :commands (marginalia-mode marginalia-cycle)
   :hook (elpaca-after-init . marginalia-mode))
-
-(use-package amx
-  :ensure t
-  :demand t
-  :config
-  (amx-mode 1))
 
 (use-package embark
   :ensure t

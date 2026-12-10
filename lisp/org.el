@@ -14,6 +14,7 @@
                :pre-build (with-temp-buffer
                             (call-process "make" nil t t "autoloads"))
                :files (:defaults "etc"))
+  :defer t
   :mode ("\\.org\\'" . org-mode)
   :custom
   (org-startup-folded t)

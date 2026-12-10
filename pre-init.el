@@ -46,4 +46,6 @@
 (elpaca elpaca-use-package
   (elpaca-use-package-mode))
 
+(setq use-package-always-defer t)
+
 ;;; pre-init.el ends here

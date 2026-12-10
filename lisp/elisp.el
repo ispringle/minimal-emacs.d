@@ -18,18 +18,17 @@
 
 (use-package lispy
   :ensure t
-  :hook ((lisp-mode emacs-lisp-mode scheme-mode common-lisp-mode) . lispy-mode)
+  :defer t
+  :init
+  (add-hook 'after-init-hook
+            (lambda ()
+              (dolist (hook '(lisp-mode-hook
+                              emacs-lisp-mode-hook
+                              scheme-mode-hook
+                              common-lisp-mode-hook))
+                (add-hook hook #'lispy-mode))))
   :custom
   (lispy-close-quotes-at-end-p t))
-
-(use-package paredit
-  :disabled
-  :ensure t
-  :commands paredit-mode
-  :hook (emacs-lisp-mode . paredit-mode)
-  :general
-  (:keymaps 'paredit-mode-map
-            "RET" nil))
 
 (use-package page-break-lines
   :ensure t
